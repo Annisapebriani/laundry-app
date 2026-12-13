@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\BranchPriceController;
+use App\Http\Controllers\CashSessionController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ProfileController;
@@ -34,6 +36,16 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::get('/orders/{order}/print', [OrderController::class, 'print'])->name('orders.print');
+
+    // Pembayaran - Pertemuan 5
+    Route::get('/orders/{order}/payments/create', [PaymentController::class, 'create'])->name('payments.create');
+    Route::post('/orders/{order}/payments', [PaymentController::class, 'store'])->name('payments.store');
+
+    // Sesi Kas - Pertemuan 5
+    Route::get('/cash-sessions', [CashSessionController::class, 'index'])->name('cash-sessions.index');
+    Route::post('/cash-sessions', [CashSessionController::class, 'store'])->name('cash-sessions.store');
+    Route::get('/cash-sessions/{session}/close', [CashSessionController::class, 'closeForm'])->name('cash-sessions.close-form');
+    Route::post('/cash-sessions/{session}/close', [CashSessionController::class, 'close'])->name('cash-sessions.close');
 
     // Produksi - Pertemuan 4
     Route::get('/production', [ProductionController::class, 'index'])->name('production.index');
