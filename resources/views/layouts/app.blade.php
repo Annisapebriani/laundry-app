@@ -37,6 +37,14 @@
                 </a>
 
                 <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
+                    Laporan
+                </div>
+                <a href="{{ route('reports.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('reports.*') ? 'bg-slate-700' : '' }}">
+                    Laporan
+                </a>
+
+                <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
                     Produksi
                 </div>
                 <a href="{{ route('production.index') }}"
